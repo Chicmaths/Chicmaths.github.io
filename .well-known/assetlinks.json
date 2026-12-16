@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.chickmath.app",
+      "sha256_cert_fingerprints": ["67:F4:4A:B1:6B:5D:0F:C6:65:67:1E:FB:F2:76:4C:58:94:6A:BE:3A:C3:D5:C5:3D:89:C1:F1:07:7E:E5:81:BB"]
+    }
+  }
+]
