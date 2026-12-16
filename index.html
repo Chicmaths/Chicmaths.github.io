@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chickmath Scientific Calculator</title>
+<title>ChicMaths Scientific Calculator</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#cdd5e3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c2438">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root {
-  --body-border: #b0b2b5;
-  --lcd-bg: #b8c9b4;
+  --body-border: #0d1322;
+  --lcd-bg: #dbe8f0;
   --lcd-ink: #111;
-  --shift-color: #b8921f;
-  --alpha-color: #d94848;
+  --shift-color: #5fe3d0;
+  --alpha-color: #c4adff;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -98,24 +98,26 @@ html.app body { padding: 14px; }
 #gKeys button:active { background: #d6deec; }
 #device {
   width: 100%;
-  background: linear-gradient(180deg, #fdfdfd 0%, #d0d2d6 100%);
-  border-radius: 4cqw 4cqw 10cqw 10cqw;
+  background: linear-gradient(180deg, #34415f 0%, #1c2438 100%);
+  border-radius: 6cqw 6cqw 12cqw 12cqw;
   border: 1px solid var(--body-border);
   padding: 4cqw 4cqw 6cqw;
-  box-shadow: 0 4cqw 10cqw #0004, inset 0 2px 0 #fff;
+  box-shadow: 0 4cqw 10cqw #0006, inset 0 2px 0 #5b6a8e;
   user-select: none; -webkit-user-select: none;
 }
 
 .top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2cqw; padding: 0 1cqw; }
-.brand b { display: block; color: #111; font-size: 5.5cqw; letter-spacing: 0.05em; font-weight: 800; font-family: Arial, sans-serif; }
-.brand span { display: block; color: #333; font-size: 3.5cqw; font-weight: 600; margin-top: 0.5cqw; letter-spacing: 0.02em; }
-.solar { width: 28cqw; height: 10cqw; border-radius: 1cqw; background: repeating-linear-gradient(90deg, #4a2527 0 6.5cqw, #2a1112 6.5cqw 7cqw), #3a1b1e; border: 1px solid #999; box-shadow: inset 0 0 2cqw #000; margin-top: 1cqw; }
+.brand { display: flex; align-items: center; gap: 2.6cqw; }
+.brand .logo { width: 13.5cqw; height: 13.5cqw; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.7cqw #5b6a8e, 0 1cqw 2cqw #0005; flex: none; }
+.brand b { display: block; color: #f2f5ff; font-size: 5.5cqw; letter-spacing: 0.05em; font-weight: 800; font-family: Arial, sans-serif; }
+.brand span { display: block; color: #aab6d6; font-size: 3.5cqw; font-weight: 600; margin-top: 0.5cqw; letter-spacing: 0.02em; }
+.solar { width: 22cqw; height: 3cqw; border-radius: 3cqw; background: linear-gradient(90deg, #5fe3d0 0 33%, #c4adff 33% 66%, #ff7a9c 66% 100%); margin-top: 2.5cqw; opacity: .9; }
 
 #lcd-wrap { position: relative; }
 #lcd {
   background: var(--lcd-bg); color: var(--lcd-ink);
-  border-radius: 1.5cqw; border: 1.2cqw solid #444;
-  box-shadow: inset 0 0 5cqw #7d917b, inset 0 0.8cqw 1.5cqw #0006, 0 1px 0 #fff;
+  border-radius: 1.5cqw; border: 1.2cqw solid #0d1322;
+  box-shadow: inset 0 0 5cqw #9db6c8, inset 0 0.8cqw 1.5cqw #0006, 0 1px 0 #fff;
   position: relative; overflow: hidden; height: 48cqw;
   font-family: "Courier New", Consolas, monospace;
 }
@@ -177,34 +179,34 @@ html.app body { padding: 14px; }
   width: 100%; aspect-ratio: 1.3/1; padding: 0;
   border: none; border-radius: 1.5cqw;
   font: bold 6.4cqw Arial, sans-serif;
-  cursor: pointer; box-shadow: 0 0.6cqw 0 #111, 0 0.8cqw 1.5cqw #0004, inset 0 1px 0 #fff5;
+  cursor: pointer; box-shadow: 0 0.6cqw 0 #0d1322, 0 0.8cqw 1.5cqw #0005, inset 0 1px 0 #fff5;
   transition: transform 0.05s, box-shadow 0.05s;
   touch-action: manipulation;
 }
 .b.sm { font-size: 5cqw; }
 .b.xs { font-size: 3.7cqw; background: linear-gradient(180deg, #5a86d6, #2f5bb0); }
 .b:active { transform: translateY(0.4cqw); box-shadow: 0 0.2cqw 0 #111, inset 0 1px 0 #fff5; }
-.b.dark { background: linear-gradient(180deg, #4a4f55, #2d3238); color: #fff; }
-.b.num { background: linear-gradient(180deg, #ffffff, #e9ecef); color: #000; border: 1px solid #ccc; box-shadow: 0 0.6cqw 0 #999, 0 0.8cqw 1.5cqw #0003, inset 0 1px 0 #fff; }
-.b.orange { background: linear-gradient(180deg, #ff9d52, #e6731a); color: #fff; }
-.b.shift { background: linear-gradient(180deg, #f7db7e, #d9b23a); color: #000; font-size: 4.5cqw; }
-.b.alpha { background: linear-gradient(180deg, #ff8080, #cc3d3d); color: #fff; font-size: 4.4cqw; }
+.b.dark { background: linear-gradient(180deg, #56648a, #333f5e); color: #fff; }
+.b.num { background: linear-gradient(180deg, #f4f7fd, #d5ddee); color: #141b2e; border: 1px solid #aab6d6; box-shadow: 0 0.6cqw 0 #7886aa, 0 0.8cqw 1.5cqw #0003, inset 0 1px 0 #fff; }
+.b.orange { background: linear-gradient(180deg, #ff8fae, #d63d6c); color: #fff; }
+.b.shift { background: linear-gradient(180deg, #62e6d3, #1f9d8f); color: #04221e; font-size: 4.5cqw; }
+.b.alpha { background: linear-gradient(180deg, #c9b4ff, #7e5bd6); color: #fff; font-size: 4.4cqw; }
 .b.on { outline: 0.5cqw solid #444; }
 .b.kdown, .dpad-btn.kdown { transform: translateY(0.4cqw); filter: brightness(1.35); box-shadow: 0 0.2cqw 0 #111, inset 0 1px 0 #fff5; }
 
 .dpad-cell { position: relative; padding-top: 4.4cqw; }
 .dpad-btn {
-  width: 100%; aspect-ratio: 1.1/1; border-radius: 50%;
-  background: linear-gradient(180deg, #f0f0f0, #b0b0b0);
-  border: 1px solid #888; box-shadow: 0 0.6cqw 0 #777, 0 0.8cqw 1.5cqw #0004, inset 0 2px 0 #fff;
+  width: 100%; aspect-ratio: 1.1/1; border-radius: 24%;
+  background: linear-gradient(180deg, #8fa0c8, #55658f);
+  border: 1px solid #2b3552; box-shadow: 0 0.6cqw 0 #777, 0 0.8cqw 1.5cqw #0004, inset 0 2px 0 #fff;
   position: relative; cursor: pointer; touch-action: manipulation;
 }
 .dpad-btn:active { transform: translateY(0.4cqw); box-shadow: 0 0.2cqw 0 #777, inset 0 2px 0 #fff; }
 .dpad-btn::after {
-  content: ""; position: absolute; inset: 25%; border-radius: 50%;
-  background: #e0e0e0; box-shadow: inset 0 0 5px #999; pointer-events: none;
+  content: ""; position: absolute; inset: 30%; border-radius: 18%; transform: rotate(45deg);
+  background: #c9d3ee; box-shadow: inset 0 0 5px #6b7aa3; pointer-events: none;
 }
-.dpad-btn .arr { position: absolute; color: #333; font-size: 3.5cqw; line-height: 1; z-index: 2; font-weight: bold; pointer-events: none; }
+.dpad-btn .arr { position: absolute; color: #101728; font-size: 3.5cqw; line-height: 1; z-index: 2; font-weight: bold; pointer-events: none; }
 .dpad-btn .arr.up { top: 4%; left: 50%; transform: translateX(-50%); }
 .dpad-btn .arr.down { bottom: 4%; left: 50%; transform: translateX(-50%); }
 .dpad-btn .arr.left { left: 6%; top: 50%; transform: translateY(-50%); }
@@ -216,8 +218,9 @@ html.app body { padding: 14px; }
  <div class="grip" id="grip"><button type="button" tabindex="-1" class="dot r" id="wClose" title="Close"></button><button type="button" tabindex="-1" class="dot y" id="wMin" title="Minimise"></button><button type="button" tabindex="-1" class="dot g" id="wTop" title="Keep on top"></button><span class="pill"></span><span class="sp"></span><button type="button" tabindex="-1" class="pop" id="wPop" title="Pop out: float above every other app">⧉</button></div>
  <div class="top">
    <div class="brand">
-     <b>Chickmath</b>
-     <span>SCIENTIFIC CALCULATOR</span>
+     <img class="logo" src="logo.png" alt="ChicMaths logo" width="64" height="64">
+     <div class="bt"><b>ChicMaths</b>
+     <span>SCIENTIFIC CALCULATOR</span></div>
    </div>
    <div class="solar"></div>
  </div>
@@ -693,19 +696,19 @@ function allClear(){S.t='';S.c=0;S.res=null;S.err=null;S.fresh=false;S.hi=-1;S.l
 const dig=(d,extra)=>Object.assign({id:d,l:d,i:d,cls:'num'},extra||{});
 const K=[
   // Row 0
-  {id:'shift',l:'SHIFT',cls:'shift'},
-  {id:'alpha',l:'ALPHA',cls:'alpha'},
+  {id:'shift',l:'2nd',cls:'shift'},
+  {id:'alpha',l:'ABC',cls:'alpha'},
   {dpad:true},
-  {id:'menu',l:'MODE',s:'SETUP',cls:'dark sm'},
+  {id:'menu',l:'MENU',s:'SETTINGS',cls:'dark sm'},
   {id:'on',l:'ON',cls:'dark sm'},
   // Row 1
-  {id:'optn',l:'OPTN',s:'DISTR',cls:'dark sm'},
+  {id:'optn',l:'MORE',s:'PROB',cls:'dark sm'},
   {id:'angle',l:'∠',i:'∠',cls:'dark'},
   {id:'comma',l:',',i:',',cls:'dark'},
   {id:'imag',l:'i',i:'i',cls:'dark'},
   {id:'graph',l:'GRAPH',cls:'dark xs'},
   // Row 2
-  {id:'calc',l:'CALC',s:'SOLVE',a:'=',cls:'dark sm'},
+  {id:'calc',l:'EVAL',s:'FIND x',a:'=',cls:'dark sm'},
   {id:'frac',l:'a⁄b',i:'⁄',s:'d/c',a:'a b⁄c',ai:'',cls:'dark sm'},
   {id:'sqrt',l:'√',i:'√(',s:'∛',si:'∛(',a:'ⁿ√',ai:'',cls:'dark sm'},
   {id:'pow',l:'x⁻¹',i:'^(−1)',s:'x!',si:'!',cls:'dark sm'},
@@ -718,7 +721,7 @@ const K=[
   {id:'ln',l:'ln',i:'ln(',s:'eˣ',si:'e^(',cls:'dark sm'},
   // Row 4
   {id:'neg',l:'(−)',i:'−',s:'i',si:'i',a:'A',ai:'A',cls:'dark sm'},
-  {id:'hyp',l:'hyp',s:'logₐ',a:'B',ai:'B',cls:'dark sm'},
+  {id:'hyp',l:'HYP',s:'logₐ',a:'B',ai:'B',cls:'dark sm'},
   {id:'sin',l:'sin',i:'sin(',s:'sin⁻¹',si:'sin⁻¹(',a:'C',ai:'C',cls:'dark sm'},
   {id:'cos',l:'cos',i:'cos(',s:'cos⁻¹',si:'cos⁻¹(',a:'D',ai:'D',cls:'dark sm'},
   {id:'tan',l:'tan',i:'tan(',s:'tan⁻¹',si:'tan⁻¹(',a:'E',ai:'E',cls:'dark sm'},
@@ -726,7 +729,7 @@ const K=[
   {id:'rcl',l:'RCL',s:'STO',a:'F',ai:'F',cls:'dark sm'},
   {id:'eng',l:'ENG',s:',',si:',',a:'Y',ai:'Y',cls:'dark sm'},
   {id:'par',l:'( )',s:')',si:')',a:'X',ai:'X',cls:'dark sm'},
-  {id:'sd',l:'S⇔D',cls:'dark sm'},
+  {id:'sd',l:'F⇔D',cls:'dark sm'},
   {id:'mplus',l:'M+',s:'M−',a:'M',ai:'M',cls:'dark sm'},
   // Row 6
   dig('7',{s:'CLR'}), dig('8'), dig('9'),
@@ -742,10 +745,10 @@ const K=[
   {id:'sub',l:'−',i:'−',s:'Rec',si:'Rec(',cls:'dark'},
   // Row 9
   dig('0',{s:'Rnd',si:'Rnd('}),
-  {id:'dot',l:'.',i:'.',s:'Ran#',si:'Ran#',cls:'num'},
+  {id:'dot',l:'.',i:'.',s:'RAND',si:'Ran#',cls:'num'},
   {id:'exp',l:'×10ˣ',s:'π',si:'π',cls:'num sm'},
   {id:'ans',l:'Ans',i:'Ans',s:'e',si:'e',cls:'dark sm'},
-  {id:'exe',l:'=',s:'DRG▸',cls:'dark'}
+  {id:'exe',l:'=',s:'ANGLE',cls:'dark'}
 ];
 const KEY={};K.forEach(k=>{if(k.id)KEY[k.id]=k});
 
@@ -817,14 +820,14 @@ function setMode(m){
 function openSetup(){
   const upd=fn=>()=>{fn();refreshRes()};
   openMenu([
-    {label:()=>'Disp:'+(S.line?'Line':'Math'),fn:upd(()=>{S.line=!S.line})},
+    {label:()=>'Disp:'+(S.line?'Line':'Natural'),fn:upd(()=>{S.line=!S.line})},
     {label:()=>'Angle:'+['Deg','Rad','Gra'][CX.ang],fn:()=>openMenu([0,1,2].map(a=>({label:['Deg','Rad','Gra'][a],active:CX.ang===a,fn:upd(()=>{CX.ang=a})})))},
     {label:()=>'Fix'+(S.fix!==null?':'+S.fix:''),fn:()=>askNumber('Fix 0~9: ','',v=>{const n=re(v);if(!Number.isInteger(n)||n<0||n>9)throw'Math ERROR';S.fix=n;S.sci=null;S.eng=false;refreshRes()},'SETUP: Fix')},
     {label:()=>'Sci'+(S.sci!==null?':'+(S.sci===10?0:S.sci):''),fn:()=>askNumber('Sci 0~9: ','',v=>{const n=re(v);if(!Number.isInteger(n)||n<0||n>9)throw'Math ERROR';S.sci=n===0?10:n;S.fix=null;S.eng=false;refreshRes()},'SETUP: Sci (0=10)')},
     {label:()=>'Norm:'+(S.fix===null&&S.sci===null&&!S.eng?S.norm:'-'),fn:()=>openMenu([1,2].map(n=>({label:'Norm'+n,active:S.norm===n&&S.fix===null&&S.sci===null,fn:upd(()=>{S.norm=n;S.fix=null;S.sci=null;S.eng=false})})))},
     {label:()=>'Eng:'+(S.eng?'on':'off'),fn:upd(()=>{S.eng=!S.eng})},
     {label:()=>'Freq:'+(S.freq?'on':'off'),fn:()=>{S.freq=!S.freq}},
-    {label:'About',fn:()=>openMenu([{label:'Chickmath',fn:()=>{}},{label:'by Eyad Amar',fn:()=>{}},{label:'Version 1.0',fn:()=>{}}])}
+    {label:'About',fn:()=>openMenu([{label:'ChicMaths',fn:()=>{}},{label:'Scientific Calculator',fn:()=>{}},{label:'Version 1.1',fn:()=>{}}])}
   ]);
 }
 function askDist(name,specs){
@@ -1704,11 +1707,11 @@ function statusHTML(){
   const ang=['D','R','G'][CX.ang],on=t=>'<span class="on">'+t+'</span>';
   const mem=CX.vars.M&&(CX.vars.M.r!==0||CX.vars.M.i!==0);
   const modeTxt=S.mode==='BASE'?{10:'DEC',16:'HEX',2:'BIN',8:'OCT'}[S.base]:MODE_LABEL[S.mode];
-  return '<span class="'+(S.shift?'on':'off')+'">S</span><span class="'+(S.alpha?'on':'off')+'">A</span>'+
+  return '<span class="'+(S.shift?'on':'off')+'">2</span><span class="'+(S.alpha?'on':'off')+'">A</span>'+
     (S.hyp?on('hyp'):'')+(S.sto?on('STO'):'')+(S.rcl?on('RCL'):'')+(mem?on('M'):'')+
     on(ang)+(modeTxt?on(modeTxt):'')+(S.eng?on('ENG'):'')+(S.fix!==null?on('FIX'):'')+(S.sci!==null?on('SCI'):'')+(S.ovr?on('INS'):'')+
     (S.cpolar&&S.mode==='CMPLX'?on('r∠θ'):'')+
-    '<span class="sp"></span><span class="math">'+(S.line?'Line':'Math')+'</span>';
+    '<span class="sp"></span><span class="math">'+(S.line?'Line':'Natural')+'</span>';
 }
 function gridLine(g){
   const cur=g.get(g.r,g.c),lab=esc(g.label(g.r,g.c))+'=';
@@ -2190,7 +2193,7 @@ if(/Electron/.test(navigator.userAgent))document.documentElement.classList.add('
       const pw=await documentPictureInPicture.requestWindow({width:w,height:Math.round(w*r)+14});
       const hd=document.documentElement.className.replace('canpip','').trim();
       [...document.querySelectorAll('style,link[rel=stylesheet]')].forEach(n=>pw.document.head.appendChild(n.cloneNode(true)));
-      pw.document.title='Chickmath';
+      pw.document.title='ChicMaths';
       pw.document.documentElement.className=(hd+' pip').trim();
       pw.document.body.appendChild(st);
       PIP=pw;DOC=pw.document;WIN=pw;
