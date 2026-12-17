@@ -801,7 +801,7 @@ function promptPress(id){
 /* ================= menus ================= */
 function openMenu(items,onClose){S.scr={type:'menu',items,page:0,onClose}}
 function menuLabel(x){return typeof x.label==='function'?x.label():x.label}
-function menuCols(m){return Math.max(...m.items.map(x=>menuLabel(x).length))>8?1:2}
+function menuCols(m){return Math.max(...m.items.map(x=>menuLabel(x).length))>6?1:2}
 function menuPage(m){return menuCols(m)*4}
 function menuPress(id){
   const m=S.scr;
@@ -861,22 +861,22 @@ function openDistr(){
 function openOptn(){
   const I=t=>()=>ins(t);
   switch(S.mode){
-    case 'COMP': openMenu([{label:'Distr',fn:openDistr},{label:'Pol(',fn:I('Pol(')},{label:'Rec(',fn:I('Rec(')},{label:'Rnd(',fn:I('Rnd(')},{label:'Ran#',fn:I('Ran#')}]);break;
-    case 'CMPLX': openMenu([{label:'Arg',fn:I('Arg(')},{label:'Conjg',fn:I('Conjg(')},{label:'Re',fn:I('Re(')},{label:'Im',fn:I('Im(')},
-      {label:'Distr',fn:openDistr},{label:'▶r∠θ',fn:()=>{S.cpolar=true;refreshRes()}},{label:'▶a+bi',fn:()=>{S.cpolar=false;refreshRes()}},{label:'Abs',fn:I('abs(')},{label:'Pol(',fn:I('Pol(')},{label:'Rec(',fn:I('Rec(')}]);break;
+    case 'COMP': openMenu([{label:'Distribution',fn:openDistr},{label:'Polar',fn:I('Pol(')},{label:'Rectangular',fn:I('Rec(')},{label:'Round',fn:I('Rnd(')},{label:'Random',fn:I('Ran#')}]);break;
+    case 'CMPLX': openMenu([{label:'Argument',fn:I('Arg(')},{label:'Conjugate',fn:I('Conjg(')},{label:'Real Part',fn:I('Re(')},{label:'Imaginary Part',fn:I('Im(')},
+      {label:'Distribution',fn:openDistr},{label:'To Polar Form',fn:()=>{S.cpolar=true;refreshRes()}},{label:'To a+bi Form',fn:()=>{S.cpolar=false;refreshRes()}},{label:'Absolute Value',fn:I('abs(')},{label:'Polar',fn:I('Pol(')},{label:'Rectangular',fn:I('Rec(')}]);break;
     case 'STAT': openStatOptn();break;
     case 'BASE': openMenu([
-      ...[['d',10],['h',16],['b',2],['o',8]].map(([l,b])=>({label:l,active:S.base===b,fn:()=>{S.base=b;refreshRes()}})),
-      {label:'and',fn:I(' and ')},{label:'or',fn:I(' or ')},{label:'xor',fn:I(' xor ')},{label:'xnor',fn:I(' xnor ')},
-      {label:'Not',fn:I('Not(')},{label:'Neg',fn:I('Neg(')}]);break;
-    case 'EQN': openMenu([{label:'Type',fn:openEqnType}]);break;
-    case 'MAT': openMenu([{label:'Dim',fn:()=>matSelect('M',n=>matDim(n))},{label:'Data',fn:()=>matSelect('M',n=>matData(n))},
-      {label:'MatA',fn:I('MatA')},{label:'MatB',fn:I('MatB')},{label:'MatC',fn:I('MatC')},{label:'MatAns',fn:I('MatAns')},
-      {label:'det',fn:I('det(')},{label:'Trn',fn:I('Trn(')},{label:'Iden',fn:I('Iden(')}]);break;
-    case 'VEC': openMenu([{label:'Dim',fn:()=>matSelect('V',n=>vecDim(n))},{label:'Data',fn:()=>matSelect('V',n=>vecData(n))},
-      {label:'VctA',fn:I('VctA')},{label:'VctB',fn:I('VctB')},{label:'VctC',fn:I('VctC')},{label:'VctAns',fn:I('VctAns')},
-      {label:'Dot',fn:I('·')},{label:'UnitV',fn:I('UnitV(')},{label:'Angle',fn:I('Angle(')},{label:'Abs',fn:I('Abs(')}]);break;
-    case 'TABLE': openMenu([{label:'Range',fn:()=>safe(tableStart)}]);break;
+      ...[['Decimal',10],['Hexadecimal',16],['Binary',2],['Octal',8]].map(([l,b])=>({label:l,active:S.base===b,fn:()=>{S.base=b;refreshRes()}})),
+      {label:'AND',fn:I(' and ')},{label:'OR',fn:I(' or ')},{label:'XOR',fn:I(' xor ')},{label:'XNOR',fn:I(' xnor ')},
+      {label:'NOT',fn:I('Not(')},{label:'Negate',fn:I('Neg(')}]);break;
+    case 'EQN': openMenu([{label:'Equation Type',fn:openEqnType}]);break;
+    case 'MAT': openMenu([{label:'Set Size',ic:'↔',fn:()=>matSelect('M',n=>matDim(n))},{label:'Edit Numbers',ic:'✎',fn:()=>matSelect('M',n=>matData(n))},
+      {label:'Matrix A',ic:'▦',fn:I('MatA')},{label:'Matrix B',ic:'▦',fn:I('MatB')},{label:'Matrix C',ic:'▦',fn:I('MatC')},
+      {label:'Determinant',ic:'Δ',fn:I('det(')},{label:'Transpose',ic:'⇄',fn:I('Trn(')},{label:'Identity',ic:'I',fn:I('Iden(')},{label:'Last Answer',ic:'↩',fn:I('MatAns')}]);break;
+    case 'VEC': openMenu([{label:'Set Size',ic:'↔',fn:()=>matSelect('V',n=>vecDim(n))},{label:'Edit Numbers',ic:'✎',fn:()=>matSelect('V',n=>vecData(n))},
+      {label:'Vector A',ic:'↗',fn:I('VctA')},{label:'Vector B',ic:'↗',fn:I('VctB')},{label:'Vector C',ic:'↗',fn:I('VctC')},
+      {label:'Length',ic:'↔',fn:I('Abs(')},{label:'Unit Vector',ic:'û',fn:I('UnitV(')},{label:'Angle',ic:'∠',fn:I('Angle(')},{label:'Dot Product',ic:'·',fn:I('·')},{label:'Last Answer',ic:'↩',fn:I('VctAns')}]);break;
+    case 'TABLE': openMenu([{label:'Set Range',fn:()=>safe(tableStart)}]);break;
   }
 }
 
@@ -1108,8 +1108,8 @@ function statOptn_items(kind){
 function openStatOptn(){
   const st=ensureStat(),paired=st.type!=='1var';
   const br=kind=>()=>safe(()=>openBrowse(statOptn_items(kind)));
-  const items=[{label:'Type',fn:openStatType},{label:'Data',fn:openStatEditor},{label:'Sum',fn:br('sum')},{label:'Var',fn:br('var')},{label:'MinMax',fn:br('minmax')},{label:'Distr',fn:openDistr}];
-  if(paired)items.push({label:'Reg',fn:()=>safe(()=>{
+  const items=[{label:'Data Type',fn:openStatType},{label:'Edit Data',fn:openStatEditor},{label:'Sums',fn:br('sum')},{label:'Mean & Spread',fn:br('var')},{label:'Min & Max',fn:br('minmax')},{label:'Distribution',fn:openDistr}];
+  if(paired)items.push({label:'Regression',fn:()=>safe(()=>{
     const m=regModel(st.type,statData()),it=[];
     it.push({label:'A',val:m.A},{label:'B',val:m.B});
     if(m.C!==null)it.push({label:'C',val:m.C});
@@ -1167,7 +1167,7 @@ function openEqn(type){
 /* ================= MATRIX / VECTOR modes ================= */
 const DIMERR='Dimension ERROR';
 function matSelect(kind,next){
-  openMenu(['A','B','C'].map(n=>({label:(kind==='M'?'Mat':'Vct')+n,fn:()=>next(n)})));
+  openMenu(['A','B','C'].map(n=>({label:(kind==='M'?'Matrix ':'Vector ')+n,ic:kind==='M'?'▦':'↗',fn:()=>next(n)})));
 }
 function resizeMat(name,r,c){
   const o=S.mats[name],d=Array.from({length:r},(_,i)=>Array.from({length:c},(_,j)=>o&&o.d[i]&&o.d[i][j]!==undefined?o.d[i][j]:0));
