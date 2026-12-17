@@ -137,7 +137,9 @@ html.app body { padding: 14px; }
 #lcd .tfoot { position: absolute; left: 1.5cqw; right: 1.5cqw; bottom: 0.9cqw; font: bold 5.4cqw/1 "Courier New", Consolas, monospace; text-align: center; border-top: 0.4cqw solid #1117; padding-top: 0.8cqw; white-space: nowrap; overflow: hidden; }
 #tbl .mgrid { display: grid; gap: 0 1cqw; padding-top: 1cqw; }
 #tbl .mi { height: 8.6cqw; line-height: 8.6cqw; padding: 0 1.5cqw; font-size: 6.4cqw; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border-bottom: 0.3cqw solid #1112; }
-#tbl .mi.act { background: #1c261e; color: #cfe0c8; }
+#tbl .mi.act { background: #1f8f86; color: #fff; }
+#tbl .mi .ic { display: inline-block; width: 7cqw; text-align: center; color: #1f8f86; font-weight: 700; }
+#tbl .mi.act .ic { color: #fff; }
 #tbl .mpg { position: absolute; right: 1.5cqw; bottom: 0.6cqw; font-size: 5cqw; }
 #tbl .mxbox { text-align: center; padding-top: 2.5cqw; }
 #tbl .mxw { position: relative; display: inline-block; padding: 0.8cqw 4cqw; }
@@ -808,8 +810,8 @@ function menuPress(id){
   if(id==='ac'||id==='menu'||id==='optn'||id==='exe'){S.scr=null;if(m.onClose)m.onClose();return true}
   return true;
 }
-const MODES=[['COMP','COMP'],['CMPLX','CMPLX'],['STAT','STAT'],['BASE','BASE-N'],['EQN','EQN'],['MAT','MATRIX'],['TABLE','TABLE'],['VEC','VECTOR']];
-function openModeMenu(){openMenu(MODES.map(([m,l])=>({label:l,active:S.mode===m,fn:()=>setMode(m)})))}
+const MODES=[['COMP','Calculate','+'],['MAT','Matrix','▦'],['VEC','Vector','↗'],['STAT','Statistics','Σ'],['EQN','Equations','='],['CMPLX','Complex Numbers','i'],['BASE','Number Bases','#'],['TABLE','Table','▤']];
+function openModeMenu(){openMenu(MODES.map(([m,l,ic])=>({label:l,ic:ic,active:S.mode===m,fn:()=>setMode(m)})))}
 function setMode(m){
   allClear();S.mode=m;CX.on=(m==='CMPLX');S.cpolar=false;S.eng=S.eng;
   if(m==='STAT')openStatType();
@@ -1774,7 +1776,7 @@ function drawMenu(el){
   const m=S.scr,cols=menuCols(m),per=cols*4,pages=Math.ceil(m.items.length/per),pg=Math.min(m.page,pages-1);
   const slice=m.items.slice(pg*per,pg*per+per);
   let h='<div class="mgrid" style="grid-template-columns:repeat('+cols+',1fr)">';
-  slice.forEach((x,j)=>{const i=pg*per+j;h+='<div class="mi'+(x.active?' act':'')+'">'+(i===9?0:i+1)+':'+esc(menuLabel(x))+'</div>'});
+  slice.forEach((x,j)=>{const i=pg*per+j;h+='<div class="mi'+(x.active?' act':'')+'">'+(i===9?0:i+1)+(x.ic?' <b class="ic">'+esc(x.ic)+'</b> ':':')+esc(menuLabel(x))+'</div>'});
   h+='</div>';
   if(pages>1)h+='<div class="mpg">'+(pg>0?'▲':'')+(pg<pages-1?'▼':'')+'</div>';
   el.innerHTML=h;$('#tfoot').style.display='none';
