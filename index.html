@@ -1456,7 +1456,8 @@ function exe(){
     if(S.t.includes('='))doSolve(false);
     else{
       const v=evaluate(S.t);
-      S.rb=()=>fmtC(v);S.res=S.rb();pushHist();CX.ans=v;S.last=v;S.fmode=0;S.fresh=true;
+      const pr=/^(Pol|Rec)\(.*\)$/.exec(S.t);
+      S.rb=pr?(()=>(pr[1]==='Pol'?'r=':'x=')+fmtC(CX.vars.X)+'&nbsp;&nbsp;'+(pr[1]==='Pol'?'θ=':'y=')+fmtC(CX.vars.Y)):(()=>fmtC(v));S.res=S.rb();pushHist();CX.ans=v;S.last=pr?null:v;S.fmode=0;S.fresh=true;
       S.auto=!S.line&&DEC_MODE()&&S.mode!=='CMPLX'&&S.fix===null&&S.sci===null&&!S.eng&&!/[.ᴇ]/.test(S.t)&&/[÷⁄]|Frac\(|Mixed\(/.test(S.t)&&isReal(v)&&!!toFraction(v.r);
       S.autoMix=S.auto&&/Mixed\(/.test(S.t);
     }
