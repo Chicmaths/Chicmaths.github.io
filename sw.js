@@ -1,5 +1,5 @@
 // ChicMaths service worker: caches the app so it opens offline and as an installed app.
-const CACHE = 'chickmath-v6';
+const CACHE = 'chickmath-v7';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './logo.png'];
 
 self.addEventListener('install', (e) => {

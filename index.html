@@ -1458,7 +1458,7 @@ function exe(){
       const v=evaluate(S.t);
       const pr=/^(Pol|Rec)\(.*\)$/.exec(S.t);
       S.rb=pr?(()=>(pr[1]==='Pol'?'r=':'x=')+fmtC(CX.vars.X)+'&nbsp;&nbsp;'+(pr[1]==='Pol'?'θ=':'y=')+fmtC(CX.vars.Y)):(()=>fmtC(v));S.res=S.rb();pushHist();CX.ans=v;S.last=pr?null:v;S.fmode=0;S.fresh=true;
-      S.auto=!S.line&&DEC_MODE()&&S.mode!=='CMPLX'&&S.fix===null&&S.sci===null&&!S.eng&&!/[.ᴇ]/.test(S.t)&&/[÷⁄]|Frac\(|Mixed\(/.test(S.t)&&isReal(v)&&!!toFraction(v.r);
+      S.auto=!S.line&&DEC_MODE()&&S.mode!=='CMPLX'&&S.fix===null&&S.sci===null&&!S.eng&&!/[.ᴇ]/.test(S.t)&&/[÷⁄]|Frac\(|Mixed\(/.test(S.t)&&isReal(v)&&!!toFraction(v.r)&&toFraction(v.r).d!==1;
       S.autoMix=S.auto&&/Mixed\(/.test(S.t);
     }
   }catch(x){setError(x);draw();return false}
