@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ChicMaths Scientific Calculator</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -11,8 +11,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="ChicMaths">
-<meta name="format-detection" content="telephone=no">
 <style>
 :root {
   --body-border: #0d1322;
@@ -46,16 +44,6 @@ html.app .grip .dot { -webkit-app-region: no-drag; }
 html.app #gr, html.app #gr * { -webkit-app-region: no-drag; }
 html.app #device { box-shadow: 0 1cqw 3cqw #0006, inset 0 2px 0 #fff; }
 html.app body { padding: 14px; }
-
-/* iPhone / iPad: full-screen, notch-safe, no zoom or text-selection while tapping keys */
-html.ios, html.ios body { height: 100dvh; overscroll-behavior: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
-html.ios body { position: fixed; inset: 0; width: 100%; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-html.ios .grip { display: none; }
-#iosHint { display: none; position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 10px); transform: translateX(-50%); width: min(92vw, 420px); z-index: 50; background: #1c2438f2; color: #fff; border: 1px solid #5fe3d055; border-radius: 16px; padding: 12px 40px 12px 14px; font-size: 14px; line-height: 1.35; box-shadow: 0 8px 28px #0007; -webkit-user-select: none; user-select: none; }
-html.ios:not(.standalone) #iosHint.show { display: block; }
-#iosHint b { color: #5fe3d0; }
-#iosHint svg { width: 1.15em; height: 1.15em; vertical-align: -0.2em; fill: none; stroke: #5fe3d0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#iosHint button { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: #ffffff22; color: #fff; font-size: 18px; line-height: 1; }
 #device { position: relative; }
 .ntpl { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 0.08em; }
 .ni-sg { display: inline-flex; flex-direction: column; align-items: center; justify-content: space-between; align-self: stretch; margin-right: 0.08em; }
@@ -228,7 +216,6 @@ html.ios:not(.standalone) #iosHint.show { display: block; }
 </style>
 </head>
 <body>
-<div id="iosHint" role="dialog" aria-label="Install on iPhone"><b>Install on your iPhone:</b> tap <svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 11v9h14v-9"/></svg> <b>Share</b>, then <b>Add to Home Screen</b>. It opens full screen and works offline.<button type="button" id="iosHintX" aria-label="Close">×</button></div>
 <div id="stage"><div id="device">
  <div class="grip" id="grip"><button type="button" tabindex="-1" class="dot r" id="wClose" title="Close"></button><button type="button" tabindex="-1" class="dot y" id="wMin" title="Minimise"></button><button type="button" tabindex="-1" class="dot g" id="wTop" title="Keep on top"></button><span class="pill"></span><span class="sp"></span><button type="button" tabindex="-1" class="pop" id="wPop" title="Pop out: float above every other app">⧉</button></div>
  <div class="top">
@@ -345,7 +332,7 @@ const FN={
  '√':[1,a=>{if(isReal(a[0])&&a[0].r>=0)return C(Math.sqrt(a[0].r));if(!CX.on)throw'Math ERROR';return csqrt(a[0])}],
  '∛':[1,a=>C(Math.cbrt(re(a[0])))],
  'abs':[1,a=>C(Math.hypot(a[0].r,a[0].i))],
- 'Rnd':[1,a=>C(Number(re(a[0]).toPrecision(10)))],
+ 'Rnd':[1,a=>{const x=re(a[0]);return C(Number(S.fix!==null?x.toFixed(S.fix):S.sci!==null?x.toPrecision(S.sci):x.toPrecision(10)))}],
  'Rec':[2,a=>{const r=re(a[0]),t=trigIn(re(a[1]));CX.vars.X=C(cl(r*Math.cos(t)));CX.vars.Y=C(cl(r*Math.sin(t)));return CX.vars.X}],
  'Pol':[2,a=>{const x=re(a[0]),y=re(a[1]);CX.vars.X=C(Math.hypot(x,y));CX.vars.Y=C(cl(fromRad(Math.atan2(y,x))));return CX.vars.X}],
  'Re':[1,a=>C(a[0].r)],
@@ -2165,24 +2152,10 @@ document.addEventListener('keydown',onKey);
 addEventListener('load',()=>{window.focus()});
 document.addEventListener('pointerdown',()=>window.focus());
 
-/* iPhone / iPad detection (iPadOS reports itself as a Mac with a touch screen) */
-(function(){
-  const ua=navigator.userAgent,h=document.documentElement;
-  if(!(/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)))return;
-  h.classList.add('ios');
-  const inApp=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
-  if(inApp){h.classList.add('standalone');return}
-  let seen=false;try{seen=localStorage.getItem('chicIosHint')==='1'}catch(e){}
-  const hint=document.getElementById('iosHint');if(!hint||seen)return;
-  setTimeout(()=>hint.classList.add('show'),1500);
-  document.getElementById('iosHintX').addEventListener('click',()=>{hint.classList.remove('show');try{localStorage.setItem('chicIosHint','1')}catch(e){}});
-})();
-addEventListener('orientationchange',()=>setTimeout(fit,250));
 function fit(){
   const st=$('#stage'),dv=$('#device'),app=DOC.documentElement.classList.contains('app'),pad=app?28:PIP?12:0;
-  let sx=0,sy=0;if(DOC.documentElement.classList.contains('ios')){const c=getComputedStyle(DOC.body);sx=parseFloat(c.paddingLeft)+parseFloat(c.paddingRight);sy=parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)}
   st.style.width='460px';st.style.maxWidth=app?'none':'96vw';
-  const r=dv.offsetHeight/dv.offsetWidth,aw=WIN.innerWidth-pad-sx,ah=WIN.innerHeight-pad-sy;
+  const r=dv.offsetHeight/dv.offsetWidth,aw=WIN.innerWidth-pad,ah=WIN.innerHeight-pad;
   st.style.width=Math.min(app?900:PIP?900:460,aw*(app||PIP?1:.96),ah*(app||PIP?1:.97)/r)+'px';
   /* desktop app: ask the native window to take the calculator's proportions (see desktop/main.js) */
   if(app&&window.chickmath&&window.chickmath.setRatio)window.chickmath.setRatio(r);
