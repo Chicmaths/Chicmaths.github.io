@@ -1450,9 +1450,14 @@ function exeTable(){
 }
 
 /* ================= calculation entry points ================= */
-function doSolve(cycle){
-  if(cycle&&S.roots&&S.rootsFor===S.t&&S.roots.length)S.ri=(S.ri+1)%S.roots.length;
-  else{S.roots=findRoots(eqFunc(S.t));S.rootsFor=S.t;S.ri=0}
+function doSolve(guess){
+  S.roots=findRoots(eqFunc(S.t));S.rootsFor=S.t;S.ri=0;
+  if(typeof guess==='number'&&isFinite(guess)){
+    /* like a real solver: answer is the root nearest the starting guess (ties: the positive one) */
+    let bi=0,bd=Infinity;
+    S.roots.forEach((z,i)=>{const d=Math.abs(z-guess);if(d<bd-1e-12||(Math.abs(d-bd)<=1e-12&&z>S.roots[bi])){bd=d;bi=i}});
+    S.ri=bi;
+  }
   const r=S.roots[S.ri],v=C(r);
   CX.vars.X=v;CX.ans=v;S.last=null;S.fmode=0;
   S.rb=()=>'X='+fmtNum(r);S.res=S.rb();S.fresh=true;
@@ -1480,7 +1485,13 @@ function exe(){
 const DEC_MODE=()=>S.mode==='COMP'||S.mode==='CMPLX'||S.mode==='STAT';
 function solveKey(){
   if(!S.t||!DEC_MODE())return;
-  try{doSolve(true)}catch(x){setError(x)}
+  if(!S.t.includes('='))return;
+  try{eqFunc(S.t)}catch(x){setError(x);draw();return}
+  S.fresh=false;S.res=null;S.err=null;
+  askNumber('X=','',v=>{
+    try{doSolve(re(v))}catch(x){setError(x)}
+  },'expr');
+  S.prompt.q=true;
   draw();
 }
 function usedVars(t){
@@ -1492,7 +1503,7 @@ function usedVars(t){
 function askVars(vars,i){
   if(i>=vars.length){exe();return}
   const L=vars[i];
-  askNumber(L+'=',plainNum(CX.vars[L]||C(0)),v=>{CX.vars[L]=v;askVars(vars,i+1)},'expr');
+  askNumber(L+'=','',v=>{CX.vars[L]=v;askVars(vars,i+1)},'expr');S.prompt.q=true;
 }
 function calcKey(){
   if(!S.t)return;
@@ -1832,7 +1843,7 @@ function draw(){
   else if(S.prompt){
     const P=S.prompt;
     if(P.ctx==='expr')l1.innerHTML=renderExpr(S.t,S.c,false,S.line);else setLine(l1,P.ctx,5.2);
-    setLine(l2,esc(P.label)+esc(P.buf),7.5);
+    setLine(l2,esc(P.label)+esc(P.buf)+(P.q&&P.buf===''?'?':''),7.5);
   }else if(S.scr){
     drawScr(l1,l2);
   }else{
